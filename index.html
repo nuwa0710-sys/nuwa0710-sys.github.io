@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. Nuwa</title>
+<meta name="description" content="Dr. Nuwa's medical education website for MBBS, NEET PG, FMGE and USMLE students. Liver disease map, comparison table, MCQ quiz and pharmacology flashcards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Patrick+Hand&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#180f2c);--ink:light-dark(#2a1a52,#f7e6ee);--field:light-dark(#f9c3d4,#3a1d4d);--cell:light-dark(#e888aa,#b0527c);--nuc:light-dark(#4a2f8a,#e3cdfa);--deep:light-dark(#2a1a52,#0f0820);--bile:#ffe14d;--line:light-dark(#d9cfe6,#4a3a68);--ok:light-dark(#dff3e4,#1d4a35);--no:light-dark(#ffe0dc,#5c2430)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+button,.btn{font:600 16px/1.25 Figtree,system-ui,sans-serif;color:inherit;min-height:44px;cursor:pointer;border-radius:10px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--field)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:12px max(5vw,16px);max-width:1310px;margin:auto}
+nav b{font:400 24px "Young Serif",Georgia,serif;margin-right:auto}
+nav a{text-decoration:none;font-weight:600;line-height:44px}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 48px;align-items:center;padding:12px max(5vw,16px) 44px;max-width:1310px;margin:auto}
+.hero p{margin-top:16px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.pick button{background:transparent;border:2px solid var(--ink);padding:10px 12px;text-align:left}
+.pick button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+#why{min-height:7.8em}
+#lob{width:100%;display:block;max-height:640px}
+#lob text{font:21px "Patrick Hand",cursive;fill:var(--ink)}
+.c{fill:var(--cell);transition:fill .3s}.n{fill:var(--nuc)}
+.duct{fill:var(--bile);stroke:var(--ink);stroke-width:2;transition:stroke-width .3s}
+.big{fill:none;stroke:var(--ink);stroke-width:20;stroke-linecap:round}.big2{fill:none;stroke:var(--bile);stroke-width:14;stroke-linecap:round}
+[data-d=alf] .z3,[data-d=aih] .z1{fill:var(--bile)}
+[data-d=pbc] .duct{stroke-width:9;stroke:#c2183f}
+[data-d=psc] .big{stroke:#c2183f;stroke-width:28}[data-d=psc] .big2{stroke-dasharray:1 17}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}#lob{max-height:430px}nav b{flex-basis:100%}nav{gap:0 18px}}
+</style>
+<header>
+<nav><b>Dr. Nuwa</b><a href="#compare">Compare</a><a href="#quiz">Quiz</a><a href="#cards">Drug cards</a><a href="#reels">Reels</a></nav>
+<div class="hero">
+<div>
+<h1>See where liver disease strikes</h1>
+<p>High-yield medicine for MBBS, NEET PG, FMGE and USMLE. Tap a disease to find its target in the lobule.</p>
+<div class="pick" id="pick">
+<button data-k="pbc" aria-pressed="true">Primary biliary cholangitis</button>
+<button data-k="psc" aria-pressed="false">Primary sclerosing cholangitis</button>
+<button data-k="aih" aria-pressed="false">Autoimmune hepatitis</button>
+<button data-k="alf" aria-pressed="false">Acute liver failure</button>
+</div>
+<p id="why" aria-live="polite">PBC destroys the small bile ducts inside the portal triads. Look for a florid duct lesion, with lymphocytes and granulomas around the duct.</p>
+</div>
+<svg id="lob" viewBox="60 8 480 580" data-d="pbc" role="img" aria-label="Drawing of a liver lobule with central vein, six portal triads and a large bile duct"></svg>
+</div>
+</header>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:28px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+th{border-bottom:2px solid var(--ink)}td:first-child{font:400 20px/1.2 "Young Serif",Georgia,serif}
+td:nth-child(4){font-weight:700}
+@media(max-width:760px){.stack thead{display:none}.stack tr{display:grid;padding-block:16px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td:not(:first-child){display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px}.stack td:not(:first-child)::before{content:attr(data-l);font-weight:400;opacity:.8}.stack td:first-child{font-size:23px}}
+</style>
+<section class="band" id="compare"><div class="in">
+<h2>Four diseases, told apart by one clue each</h2>
+<table class="stack"><thead><tr><th>Disease</th><th>Typical patient</th><th>Labs</th><th>Giveaway</th><th>Biopsy</th><th>Treatment</th></tr></thead><tbody id="tb"></tbody></table>
+</div></section>
+
+<style>
+#quiz{background:var(--deep);color:#fff}
+#quiz :focus-visible{outline-color:var(--bile)}
+.q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;margin-top:28px}
+.q h3{font:600 21px/1.45 Figtree,system-ui,sans-serif}
+.opts{display:grid;gap:10px;align-content:start}
+.opts button{background:transparent;border:2px solid #8f7fc0;padding:12px 16px;text-align:left}
+.opts button:not(:disabled):hover{border-color:var(--bile)}.opts button:disabled{cursor:default}
+.opts .r{background:var(--bile);border-color:var(--bile);color:#2a1a52}
+.opts .w{background:#8e2342;border-color:#f08aa5}
+#ex{margin-top:18px}.go{background:var(--bile);color:#2a1a52;border:0;padding:12px 22px;margin-top:18px}
+#prog{margin-top:12px}
+@media(max-width:760px){.q{grid-template-columns:minmax(0,1fr);gap:20px}.q>div:first-child{display:contents}.opts{order:1}#ex{order:2;margin:0}}
+</style>
+<section class="band" id="quiz"><div class="in">
+<h2>Test yourself</h2><p id="prog"></p>
+<div class="q"><div><h3 id="stem"></h3><div id="ex" aria-live="polite"></div></div><div class="opts" id="opts"></div></div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.chips button{background:transparent;border:2px solid var(--line);padding:8px 16px}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--field);border:0;border-radius:14px;padding:20px;text-align:left;min-height:210px;display:flex;flex-direction:column;gap:8px;font-weight:400}
+.card strong{font:400 24px/1.1 "Young Serif",Georgia,serif}.card i{font-style:normal;margin-top:auto;font-weight:600}
+@media(max-width:600px){.card{min-height:132px}}
+.card[aria-expanded=true]{background:var(--bile);color:#2a1a52}
+</style>
+<section class="band" id="cards"><div class="in">
+<h2>Pharmacology in one tap</h2>
+<p style="margin-top:12px">Recall the mechanism and the classic adverse effect, then tap to check.</p>
+<div class="chips" id="chips"></div><div class="deck" id="deck"></div>
+</div></section>
+
+<style>
+#reels{background:var(--field)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 56px;align-items:center}
+#reels ul{list-style:none;margin:0;padding:0;font:400 24px/1.25 "Young Serif",Georgia,serif}#reels li{padding:12px 0;border-bottom:2px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;background:var(--deep);color:#fff;text-decoration:none;padding:12px 22px;margin-top:22px}
+footer{padding:28px max(5vw,16px);font-size:15px}
+</style>
+<section class="band" id="reels"><div class="in two">
+<div><h2>Watch the hepatology series</h2><p style="margin-top:14px">Short, hand-drawn reels that take one diagnosis at a time, from first symptom to exam answer.</p><a class="btn" href="https://www.instagram.com/dr_nuwa7/">Follow @dr_nuwa7 on Instagram</a></div>
+<ul><li>Primary biliary cholangitis</li><li>Primary sclerosing cholangitis</li><li>Autoimmune hepatitis</li><li>Acute liver failure</li></ul>
+</div></section>
+<footer><div class="in"><p>Dr. Nuwa. For education and exam revision only, not a substitute for clinical judgement, local guidelines or medical advice.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+/* lobule */
+const X=300,Y=265,A=190,rad=d=>d*Math.PI/180;let s='';
+for(let i=0;i<48;i++){const a=i*7.5,d=((a+30)%60)-30,m=A/Math.cos(rad(d))-8;
+ for(let r=48;r<m;r+=17){if(r<98&&i%2)continue;
+  const w=Math.min(10,r*rad(r<98?15:7.5)*.4),x=X+r*Math.cos(rad(a)),y=Y+r*Math.sin(rad(a)),z=r<105?'z3':m-r<30?'z1':'';
+  s+=`<ellipse class="c ${z}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7.6" ry="${w.toFixed(1)}" transform="rotate(${a} ${x.toFixed(1)} ${y.toFixed(1)})"/><circle class="n" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>`}}
+s+=`<circle cx="${X}" cy="${Y}" r="32" fill="#5b7fd6" stroke="var(--ink)" stroke-width="3"/><path d="M280 250q14-14 32-8" fill="none" stroke="#b9cdfa" stroke-width="5" stroke-linecap="round"/>`;
+s+='<path class="big" d="M300 490q-6 40 22 84"/><path class="big2" d="M300 490q-6 40 22 84"/>';
+for(let k=0;k<6;k++){const a=rad(30+60*k),x=X+219*Math.cos(a),y=Y+219*Math.sin(a);
+ s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle r="32" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><ellipse cx="-9" cy="-8" rx="14" ry="11" fill="#5b7fd6"/><circle cx="14" cy="-8" r="7" fill="#d8304f"/><circle class="duct" cx="4" cy="14" r="8"/></g>`}
+s+='<text x="345" y="28">Portal triad</text><text x="340" y="552">Large bile duct</text><text x="66" y="552">Central vein</text><path d="M118 532Q150 400 274 284" fill="none" stroke="var(--ink)" stroke-width="2.5"/>';
+$('lob').innerHTML=s;
+const why={pbc:$('why').textContent,
+psc:'PSC scars the medium and large ducts, inside and outside the liver. Strictures between dilated segments give the beaded look on MRCP.',
+aih:'Autoimmune hepatitis attacks hepatocytes at the edge of the portal tract. This interface hepatitis is rich in plasma cells.',
+alf:'Paracetamol, a leading cause, kills the cells around the central vein first. Zone 3 has the most CYP2E1 and the least oxygen.'};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('pick').children)x.setAttribute('aria-pressed',x===b);$('lob').dataset.d=b.dataset.k;$('why').textContent=why[b.dataset.k]};
+/* table */
+const H=['Disease','Patient','Labs','Giveaway','Biopsy','Treatment'];
+$('tb').innerHTML=[
+['Primary biliary cholangitis','Middle-aged woman with itch and fatigue','High ALP, high IgM','Antimitochondrial antibody','Florid duct lesion, granulomas','Ursodeoxycholic acid'],
+['Primary sclerosing cholangitis','Man around 40, often with ulcerative colitis','High ALP, p-ANCA often positive','Beaded ducts on MRCP','Onion-skin periductal fibrosis','Dilate dominant strictures; transplant if advanced. Watch for cholangiocarcinoma'],
+['Autoimmune hepatitis','Woman of any age, often with other autoimmune disease','High ALT and AST, high IgG','ANA and anti-smooth muscle (type 1); anti-LKM1 (type 2)','Interface hepatitis, plasma cells','Prednisolone, then azathioprine'],
+['Acute liver failure','No prior liver disease; often paracetamol or viral hepatitis','INR 1.5 or more, very high ALT','Encephalopathy with coagulopathy','Often zone 3 or massive necrosis','Intensive care, N-acetylcysteine for paracetamol, early transplant referral']
+].map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${H[i]}"><span>${c}</span></td>`).join('')+'</tr>').join('');
+/* quiz: stem, options, correct index, explanation */
+const Q=[
+['A 48-year-old woman has months of itching and fatigue. ALP is four times normal and ultrasound shows normal ducts. Which antibody is most likely?',['Anti-smooth muscle','Anti-LKM1','Antimitochondrial','Anti-dsDNA'],2,'A cholestatic picture with normal ducts in a middle-aged woman points to PBC. Antimitochondrial antibody is positive in about 95%.'],
+['A 36-year-old man with ulcerative colitis has a raised ALP. What is the best next test to confirm the cause?',['MRCP','Liver biopsy','Serum ceruloplasmin','HIDA scan'],0,'Colitis with cholestasis suggests PSC. MRCP shows the strictures without the pancreatitis risk of ERCP.'],
+['A 29-year-old woman has ALT 820 U/L, high IgG and positive ANA. Viral serology is negative. Biopsy shows interface hepatitis. What is first-line treatment?',['Ursodeoxycholic acid','Prednisolone with azathioprine','Penicillamine','Tenofovir'],1,'This is autoimmune hepatitis. Steroids induce remission and azathioprine maintains it while sparing steroids.'],
+['Which finding separates acute liver failure from severe acute hepatitis?',['Bilirubin above 10 mg/dL','ALT above 1,000 U/L','Ascites','Hepatic encephalopathy'],3,'Both can cause jaundice, very high ALT and a raised INR. Encephalopathy defines liver failure.'],
+['After a paracetamol overdose and adequate fluids, which single result meets the King\'s College transplant criteria?',['ALT 9,000 U/L','Arterial pH 7.25','Bilirubin 6 mg/dL','Platelets 90 × 10⁹/L'],1,'Arterial pH below 7.30 after resuscitation is enough alone. ALT height does not predict outcome.'],
+['A patient on ramipril develops a persistent dry cough. Which substance accumulates?',['Angiotensin II','Aldosterone','Bradykinin','Renin'],2,'ACE also breaks down bradykinin, so blocking it raises bradykinin in the airway. An ARB usually avoids the cough.'],
+['Which vitamin is given with isoniazid to prevent neuropathy?',['Pyridoxine (B6)','Thiamine (B1)','Cobalamin (B12)','Folate (B9)'],0,'Isoniazid depletes active vitamin B6. Risk is highest in alcohol use, diabetes, pregnancy and malnutrition.'],
+['A patient with bipolar disorder passes 6 litres of dilute urine a day. Which drug is responsible?',['Valproate','Lamotrigine','Carbamazepine','Lithium'],3,'Lithium makes the collecting duct resistant to ADH, causing nephrogenic diabetes insipidus. Carbamazepine does the opposite and can cause SIADH.']];
+let st={i:0,a:[]};
+function quiz(){const score=st.a.filter((x,i)=>x===Q[i][2]).length;
+ if(st.i>=Q.length){$('prog').textContent='Quiz complete';$('stem').textContent=`You scored ${score} out of ${Q.length}.`;$('ex').innerHTML='<button class="go" id="again">Start again</button>';$('opts').innerHTML='';$('again').onclick=()=>{st={i:0,a:[]};quiz()};return}
+ const [q,o,c,e]=Q[st.i],p=st.a[st.i],done=p!==undefined;
+ $('prog').textContent=`Question ${st.i+1} of ${Q.length}. ${score} correct so far.`;$('stem').textContent=q;
+ $('opts').innerHTML=o.map((t,i)=>`<button data-i="${i}" ${done?'disabled':''} class="${done?(i===c?'r':i===p?'w':''):''}">${t}</button>`).join('');
+ $('ex').innerHTML=done?`<p><b>${p===c?'Correct.':'Not quite. The answer is '+o[c]+'.'}</b> ${e}</p><button class="go" id="next">${st.i+1<Q.length?'Next question':'See my score'}</button>`:'';
+ if(done)$('next').onclick=()=>{st.i++;quiz()}}
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b&&st.a[st.i]===undefined){st.a[st.i]=+b.dataset.i;quiz()}};
+quiz();
+/* cards: name, system, class, mechanism, adverse effect */
+const D=[
+['Ramipril','Heart','ACE inhibitor','Blocks conversion of angiotensin I to II','Dry cough, angioedema, high potassium'],
+['Amiodarone','Heart','Class III antiarrhythmic','Blocks potassium channels and prolongs repolarisation','Lung fibrosis, thyroid and liver toxicity'],
+['Furosemide','Heart','Loop diuretic','Blocks NKCC2 in the thick ascending limb','Low potassium, ototoxicity'],
+['Salbutamol','Lungs','Short-acting beta-2 agonist','Raises cAMP and relaxes airway smooth muscle','Tremor, tachycardia, low potassium'],
+['Montelukast','Lungs','Leukotriene receptor antagonist','Blocks CysLT1 receptors','Mood and sleep changes'],
+['Metformin','Endocrine','Biguanide','Lowers glucose output from the liver','GI upset, rare lactic acidosis'],
+['Carbimazole','Endocrine','Antithyroid thionamide','Inhibits thyroid peroxidase','Agranulocytosis: check FBC if sore throat or fever'],
+['Phenytoin','Brain','Antiseizure drug','Blocks voltage-gated sodium channels','Gum hypertrophy, ataxia, nystagmus'],
+['Lithium','Brain','Mood stabiliser','Inhibits inositol monophosphatase and GSK-3','Tremor, hypothyroidism, nephrogenic DI'],
+['Vancomycin','Infection','Glycopeptide','Binds D-Ala-D-Ala and stops cell wall synthesis','Infusion reaction, kidney injury'],
+['Rifampicin','Infection','Rifamycin','Inhibits bacterial RNA polymerase','Orange secretions, enzyme induction'],
+['Ethambutol','Infection','Antitubercular','Inhibits arabinosyl transferase','Optic neuritis: red-green colour loss']];
+let sys='All';const open=new Set();
+function cards(){$('chips').innerHTML=['All',...new Set(D.map(d=>d[1]))].map(t=>`<button aria-pressed="${t===sys}">${t}</button>`).join('');
+ $('deck').innerHTML=D.map((d,i)=>sys==='All'||d[1]===sys?`<button class="card" data-i="${i}" aria-expanded="${open.has(i)}">${face(d,i)}</button>`:'').join('')}
+const face=(d,i)=>`<strong>${d[0]}</strong>`+(open.has(i)?`<span><b>${d[2]}</b></span><span>${d[3]}</span><span><b>Watch for:</b> ${d[4]}</span>`:`<span>${d[1]}</span><i>Tap to reveal</i>`);
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){sys=b.textContent;cards();[...$('chips').children].find(x=>x.textContent===sys).focus()}};
+$('deck').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;open.has(i)?open.delete(i):open.add(i);b.setAttribute('aria-expanded',open.has(i));b.innerHTML=face(D[i],i)};
+cards();
+}
+</script>
+</body>
+</html>
